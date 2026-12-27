@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Responsive Navbar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", serif;
+      background-color: #ffffff;
+    }
+
+    /* Navbar Container */
+    .navbar {
+      background-color: #2b2b2b;
+      color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+
+    /* Logo */
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Navigation Links (Desktop View) */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .nav-links li a:hover {
+      text-decoration: underline;
+    }
+
+    /* Right Actions: Cart & Login */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-actions a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    /* Hide checkbox & hamburger icon on Desktop */
+    #menu-toggle {
+      display: none;
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 24px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* Page Content */
+    .content {
+      padding: 14px 20px;
+    }
+
+    .content h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .content p {
+      font-size: 14px;
+      color: #333333;
+    }
+
+    /* Mobile View */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+        order: 2;
+      }
+
+      .logo {
+        order: 1;
+      }
+
+      .nav-actions {
+        order: 3;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        order: 4;
+        background-color: #333333;
+        text-align: center;
+        margin-top: 12px;
+        padding: 12px 0;
+        gap: 16px;
+      }
+
+      /* Show menu when hamburger checkbox is checked */
+      #menu-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#" class="logo">ShopEase</a>
+
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Categories</a></li>
+      <li><a href="#">Deals</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a href="#">Cart &#128722;</a>
+      <a href="#">Login</a>
+    </div>
+  </nav>
+
+  <div class="content">
+    <h1>Welcome to ShopEase!</h1>
+    <p>Your one-stop destination for all shopping needs.</p>
+  </div>
+</body>
+</html>
